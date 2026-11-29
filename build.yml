@@ -1,4 +1,4 @@
-name: Build Viido APK
+name: Build Viido v2.1 APK
 
 on:
   push:
@@ -24,21 +24,21 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Extract viido.zip
+      - name: Extract viido-v2.1-fixed.zip
         run: |
           mkdir -p build_src
-          unzip -o viido.zip -d build_src
+          unzip -o viido-v2.1-fixed.zip -d build_src
 
-      - name: Build Max-Slim arm64 APK
+      - name: Build Viido APK
         run: |
-          gradle -p build_src/viido assembleDebug --stacktrace
+          gradle -p build_src assembleDebug --stacktrace
           mkdir -p apk_out
-          find build_src/viido/app/build/outputs/apk/debug -name "*.apk" -exec cp {} apk_out/ \;
+          find build_src/app/build/outputs/apk/debug -name "*.apk" -exec cp {} apk_out/ \;
           ls -lh apk_out/
 
       - name: Upload Viido APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Viido-max-slim-apk
+          name: Viido-v2.1-arm64-apk
           path: apk_out/*.apk
           
