@@ -53,4 +53,3 @@ jobs:
         with:
           name: Viido-arm64-apk
           path: apk_out/*.apk
-          
